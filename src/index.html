@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="description" content="Tolulope Olagunju's webterm. A simple terminal built for the web."/>
@@ -9,10 +9,10 @@
 </head>
 <body>
     <div id="terminal">
-        <div id="output">Tolulope Olagunju<br />&nbsp;&dash;&nbsp;Welcome to webterm<br />P.S. Use `Ctrl` + `l` to clear the screen<br /></div>
+        <div id="output">Tolulope Olagunju<br />&nbsp;&dash;&nbsp;Welcome to webterm<br />Type <strong>help</strong> for available commands. Use Ctrl+L to clear.<br /></div>
         <div id="input-container">
             <span id="prompt">&gt;&gt;&nbsp;</span>
-            <textarea id="input"></textarea>
+            <textarea id="input" aria-label="Terminal command" spellcheck="false" autocomplete="off" rows="1"></textarea>
         </div>
     </div>
 </body>

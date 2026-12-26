@@ -1,8 +1,8 @@
+import constants from "../constants";
+
 export default function ContactFn(): string {
-    return `You can get in touch with me via email at <a href="mailto:toolulopeolagunju@gmail.com">toolulopeolagunju@gmail.com</a> or connect with me on LinkedIn at <a href="https://www.linkedin.com/in/tolulope-olagunju-11b8361a9/">https://www.linkedin.com/in/tolulope-olagunju-11b8361a9/</a>.
-
-I'm always happy to chat about software engineering, web development, or any other related topics, so don't hesitate to reach out if you have any questions or want to discuss a project.
-
-Thank you for your interest, and I look forward to hearing from you soon!
-`;
+    return `Email: <a href="mailto:${constants.email}">${constants.email}</a>
+LinkedIn: <a href="${constants.linkedInURL}" rel="noopener noreferrer">Tolulope Olagunju</a>
+GitHub: <a href="${constants.githubURL}" rel="noopener noreferrer">Powerisinschool</a>
+Portfolio: <a href="${constants.portfolioURL}" rel="noopener noreferrer">tolu.olagunju.ng</a>`;
 }

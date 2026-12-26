@@ -1,3 +1,3 @@
 export default function ListFn(): string {
-    return "/";
+    return "about  skills  projects  resume  contact  help  ls  clear  reload  exit";
 }

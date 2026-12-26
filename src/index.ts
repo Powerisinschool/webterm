@@ -33,8 +33,16 @@ output.addEventListener("mouseup", (e) => {
 output.addEventListener('contextmenu', e => e.preventDefault());
 
 const clear = () => {
-    output.innerHTML = "";
-}
+    output.textContent = "";
+};
+
+// User input is always rendered as literal text. Only the predefined command
+// handlers return trusted HTML (for example, portfolio links).
+const appendTextLine = (text: string) => {
+    output.appendChild(document.createTextNode(text));
+    output.appendChild(document.createElement("br"));
+};
+
 
 input.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.key == 'l') {
@@ -50,22 +58,22 @@ input.addEventListener('keydown', (e) => {
             clear();
             commandHistory.push(command);
         } else if (command == '') {
-            output.innerHTML += "---<br />";
+            appendTextLine("---");
         } else if (command === 'exit') {
-            output.innerHTML = '';
-            console.info("Due to limitations set by JavaScript, a window can only be closed if it has been opened by the script.");
-            console.info("Therefore, you just have to click the 'x' button!");
-            console.info("And I know that this message is in the console not primarily visible.")
+            appendTextLine(promptStr + command);
+            appendTextLine("Use your browser's close-tab action to exit WebTerm.");
+            commandHistory.push(command);
         } else {
             const result = processCommand(command);
-            output.innerHTML += `${promptStr}${command}<br />`
+            appendTextLine(promptStr + command);
             result.split('\n').forEach(r => {
-                output.innerHTML += `${r}<br />`;
+                output.insertAdjacentHTML("beforeend", r + "<br />");
             });
             commandHistory.push(command);
         }
 
         input.value = '';
+        output.scrollTop = output.scrollHeight;
         e.preventDefault();
     } else if (e.key === "ArrowUp") {
         // prevent the default action of the up arrow key
@@ -92,7 +100,7 @@ input.addEventListener('keydown', (e) => {
 
 const processCommand = (command: string): string => {
     // Process the command here and return the output
-    if (commands[command]) {
+    if (Object.prototype.hasOwnProperty.call(commands, command)) {
         return commands[command]();
     }
     return "Command does not exist.";

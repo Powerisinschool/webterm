@@ -16,9 +16,11 @@ body {
     background-color: black;
     color: white;
     padding: 8px;
-    min-height: 400px;
+    min-height: 0;
     flex: 1;
     overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 #output::selection,
@@ -52,6 +54,7 @@ body {
     border: none;
     width: 100%;
     outline: none;
+    resize: none;
 }
 
 .highlight {
